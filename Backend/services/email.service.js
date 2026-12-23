@@ -24,10 +24,10 @@ const createTransporter = () => {
 module.exports.sendPasswordResetEmail = async ({ to, otp, userName }) => {
     const transporter = createTransporter();
 
-    const subject = 'Uber Clone - Password Reset OTP';
+    const subject = 'RideNow - Password Reset OTP';
     const htmlContent = `
         <div style="font-family: Arial, sans-serif; max-width: 500px; margin: 0 auto; padding: 20px; border: 1px solid #e0e0e0; rounded: 12px;">
-            <h2 style="color: #000000; margin-bottom: 10px;">Uber Clone</h2>
+            <h2 style="color: #000000; margin-bottom: 10px;">RideNow</h2>
             <p style="color: #555555;">Hello ${userName || 'User'},</p>
             <p style="color: #555555;">You requested to reset your password. Use the following 6-digit OTP code to complete your password reset:</p>
             <div style="background-color: #f4f4f4; padding: 15px; text-align: center; border-radius: 8px; margin: 20px 0;">
@@ -47,7 +47,7 @@ module.exports.sendPasswordResetEmail = async ({ to, otp, userName }) => {
 
     try {
         await transporter.sendMail({
-            from: process.env.SMTP_FROM || `"Uber Clone Support" <${process.env.SMTP_USER}>`,
+            from: process.env.SMTP_FROM || `"RideNow Support" <${process.env.SMTP_USER}>`,
             to,
             subject,
             html: htmlContent,

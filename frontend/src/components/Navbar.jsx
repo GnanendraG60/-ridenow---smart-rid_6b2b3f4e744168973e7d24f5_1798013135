@@ -7,7 +7,7 @@ const Navbar = ({ mode = 'user' }) => {
   return (
     <header className='w-full z-50 px-6 py-4 flex items-center justify-between bg-black/90 backdrop-blur-md border-b border-white/10'>
       <Link to='/' className='flex items-center gap-2'>
-        <span className='text-xl font-black tracking-tight text-white'>Ride<span className='text-blue-400'>X</span></span>
+        <span className='text-xl font-black tracking-tight text-white'>Ride<span className='text-blue-400'>Now</span></span>
       </Link>
 
       <nav className='hidden md:flex items-center gap-6 text-sm text-gray-300'>

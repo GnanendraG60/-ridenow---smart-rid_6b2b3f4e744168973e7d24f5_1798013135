@@ -14,6 +14,11 @@ import CaptainLogout from './pages/CaptainLogout'
 import Riding from './pages/Riding'
 import CaptainRiding from './pages/CaptainRiding'
 import Profile from './pages/Profile'
+import More from './pages/More'
+import { Link } from 'react-router-dom'
+import Bus from './pages/Bus'
+import Dashboard from './pages/Dashboard'
+import RideHistory from './pages/RideHistory'
 import ForgotPassword from './pages/ForgotPassword'
 import 'remixicon/fonts/remixicon.css'
 
@@ -39,7 +44,9 @@ const CaptainAuthGuard = ({ children }) => {
 const App = () => {
   return (
     <div>
+      {localStorage.getItem('token') && <Link to='/more' className='fixed top-20 right-3 z-50 bg-white shadow rounded-full px-3 py-1 text-sm'>More</Link>}
       <Routes>
+        <Route path='/more' element={<More />} />
         <Route path='/' element={<Start />} />
 
         {/* Auth routes with reverse guard */}
@@ -71,6 +78,13 @@ const App = () => {
             <Profile />
           </CaptainProtectWrapper>
         } />
+
+        <Route path='/history' element={<UserProtectWrapper><RideHistory /></UserProtectWrapper>} />
+        <Route path='/captain-history' element={<CaptainProtectWrapper><RideHistory /></CaptainProtectWrapper>} />
+
+        <Route path='/bus' element={<UserProtectWrapper><Bus /></UserProtectWrapper>} />
+
+        <Route path='/dashboard' element={<UserProtectWrapper><Dashboard /></UserProtectWrapper>} />
 
         {/* Protected user routes */}
         <Route path='/home' element={

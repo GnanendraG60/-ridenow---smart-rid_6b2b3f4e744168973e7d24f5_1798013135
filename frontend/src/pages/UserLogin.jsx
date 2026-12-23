@@ -32,7 +32,10 @@ const UserLogin = () => {
         navigate('/home')
       }
     } catch (err) {
-      const msg = err.response?.data?.message || err.response?.data?.errors?.[0]?.msg || 'Invalid email or password. Please try again.'
+      const msg = err.response?.data?.message || err.response?.data?.errors?.[0]?.msg ||
+        (err.response
+          ? `Login failed (server returned ${err.response.status}). Please try again.`
+          : 'Cannot reach the server. Check that the backend is running.')
       setError(msg)
     } finally {
       setIsLoading(false)
@@ -94,7 +97,7 @@ const UserLogin = () => {
 
           <div className='mt-6 text-center space-y-3 text-sm'>
             <p className='text-gray-400'>
-              New to RideX?{' '}
+              New to RideNow?{' '}
               <Link to='/signup' className='text-white font-semibold hover:underline'>Create account</Link>
             </p>
             <div className='border-t border-white/10 pt-4'>

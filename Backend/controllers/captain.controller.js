@@ -34,6 +34,7 @@ module.exports.registerCaptain = async (req, res, next) => {
     });
 
     captain.status = 'active';
+    captain.licenseNumber = req.body.licenseNumber;
     await captain.save();
 
     const token = captain.generateAuthToken();

@@ -1,4 +1,4 @@
-# 🚗 Uber Clone — Full Stack Ride-Hailing App
+# 🚗 RideNow — Full Stack Ride-Hailing App
 
 A fully functional **MERN stack** Uber clone with real-time ride booking, live GPS tracking, Socket.IO-powered notifications, a complete payment confirmation flow, and a forgot-password OTP system.
 
@@ -109,7 +109,7 @@ SMTP_HOST=smtp.gmail.com
 SMTP_PORT=587
 SMTP_USER=your@gmail.com
 SMTP_PASS=your_app_password
-SMTP_FROM="Uber Clone Support" <your@gmail.com>
+SMTP_FROM="RideNow Support" <your@gmail.com>
 ```
 
 Start backend:
@@ -196,3 +196,7 @@ See [vercel_deployment_guide.md](./vercel_deployment_guide.md) for step-by-step 
 - 🧑‍💻 Learning full-stack development with real-time features
 - 📚 MERN + Socket.IO portfolio project
 - 🌍 Entrepreneurs wanting a production-ready base to customize
+
+## RideNow additions
+New API under `/extras`: `me`, `invoice/:type/:id`, `chat/:rideId`, `sos`, `availability`, `admin`, `promos`. UI: the **More** button.
+Setup: copy your `.env` files back, run `npm install` in `Backend` and `frontend`, then `node makeRole.js <email> admin`. Drivers need admin approval.

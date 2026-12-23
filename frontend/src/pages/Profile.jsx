@@ -1,5 +1,6 @@
 import React, { useContext, useState } from 'react'
 import { useNavigate, useLocation } from 'react-router-dom'
+import axios from 'axios'
 import { UserDataContext } from '../context/UserContext'
 import { CaptainDataContext } from '../context/CapatainContext'
 
@@ -19,15 +20,25 @@ const Profile = () => {
   const [email, setEmail] = useState(currentUser?.email || '')
   const [saved, setSaved] = useState(false)
 
-  const handleSave = (e) => {
+  const [error, setError] = useState('')
+
+  const handleSave = async (e) => {
     e.preventDefault()
-    if (isCaptain) {
-      setCaptain(prev => ({ ...prev, fullname: { firstname: firstName, lastname: lastName }, email }))
-    } else {
-      setUser(prev => ({ ...prev, fullname: { firstname: firstName, lastname: lastName }, email }))
+    setError('')
+    setSaved(false)
+    try {
+      const { data } = await axios.patch(
+        `${import.meta.env.VITE_BASE_URL}/${isCaptain ? 'captains' : 'users'}/profile`,
+        { fullname: { firstname: firstName, lastname: lastName }, email },
+        { headers: { Authorization: `Bearer ${localStorage.getItem('token')}` } }
+      )
+      if (isCaptain) setCaptain(data)
+      else setUser(data)
+      setSaved(true)
+      setTimeout(() => setSaved(false), 3000)
+    } catch (err) {
+      setError(err.response?.data?.message || 'Could not save your profile.')
     }
-    setSaved(true)
-    setTimeout(() => setSaved(false), 3000)
   }
 
   const initials = ((firstName?.[0] || '') + (lastName?.[0] || '')).toUpperCase() || (isCaptain ? 'C' : 'U')
@@ -107,6 +118,8 @@ const Profile = () => {
               />
             </div>
 
+            {error && <p className='text-red-500 text-sm'>{error}</p>}
+
             {saved && (
               <div className='flex items-center gap-2 text-green-700 bg-green-50 border border-green-200 py-2.5 px-4 rounded-xl text-sm font-medium'>
                 <i className="ri-checkbox-circle-fill text-green-500"></i>
@@ -143,11 +156,32 @@ const Profile = () => {
           </div>
         )}
 
+        <button
+          onClick={() => navigate(isCaptain ? '/captain-history' : '/history')}
+          className='w-full bg-white border border-gray-200 font-semibold py-3 rounded-xl text-sm'
+        >
+          Ride History
+        </button>
+
+        {!isCaptain && (
+          <button onClick={() => navigate('/bus')} className='w-full bg-white border border-gray-200 font-semibold py-3 rounded-xl text-sm'>
+            Book Bus Tickets
+          </button>
+        )}
+
+        {!isCaptain && ['admin', 'operator'].includes(user.role) && (
+          <button onClick={() => navigate('/dashboard')} className='w-full bg-black text-white font-semibold py-3 rounded-xl text-sm'>
+            Open Dashboard
+          </button>
+        )}
+        {isCaptain && (
+          <p className='text-sm text-center'>{captain.approved ? 'Approved driver' : 'Waiting for admin approval'}</p>
+        )}
+
         {/* Logout */}
         <button
           onClick={() => {
-            localStorage.removeItem('token')
-            navigate('/')
+            navigate(isCaptain ? '/captain/logout' : '/user/logout')
           }}
           className='w-full flex items-center justify-center gap-2 text-red-500 bg-red-50 border border-red-100 font-semibold py-3 rounded-xl text-sm hover:bg-red-100 transition-colors'
         >

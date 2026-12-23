@@ -6,7 +6,7 @@ const ConfirmRide = (props) => {
         moto: 'https://cdn-icons-png.flaticon.com/512/3097/3097136.png',
         auto: 'https://cdn-icons-png.flaticon.com/512/1048/1048313.png',
     }
-    const vehicleNames = { car: 'RideX Go', moto: 'Moto', auto: 'RideX Auto' }
+    const vehicleNames = { car: 'RideNow Go', moto: 'Moto', auto: 'RideNow Auto' }
 
     return (
         <div>

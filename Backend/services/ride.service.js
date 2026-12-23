@@ -66,6 +66,7 @@ module.exports.createRide = async ({
 
     const ride = rideModel.create({
         user,
+        vehicleType,
         pickup,
         destination,
         otp: getOtp(6),

@@ -10,6 +10,7 @@ const CaptainSignup = () => {
   const [password, setPassword] = useState('')
   const [firstName, setFirstName] = useState('')
   const [lastName, setLastName] = useState('')
+  const [licenseNumber, setLicenseNumber] = useState('')
   const [vehicleColor, setVehicleColor] = useState('')
   const [vehiclePlate, setVehiclePlate] = useState('')
   const [vehicleCapacity, setVehicleCapacity] = useState('')
@@ -30,6 +31,7 @@ const CaptainSignup = () => {
         fullname: { firstname: firstName, lastname: lastName },
         email,
         password,
+        licenseNumber,
         vehicle: {
           color: vehicleColor,
           plate: vehiclePlate,
@@ -112,6 +114,10 @@ const CaptainSignup = () => {
               />
             </div>
 
+            <input required minLength={5} value={licenseNumber} onChange={(e) => setLicenseNumber(e.target.value)}
+              placeholder='Driving licence number'
+              className='bg-white/10 border border-white/10 rounded-2xl px-4 py-3 w-full text-white text-sm' />
+
             {/* Vehicle info */}
             <div className='border-t border-white/10 pt-4 mt-2'>
               <p className='text-xs font-bold text-yellow-400 uppercase tracking-wider mb-3'>Vehicle Details</p>
@@ -159,9 +165,9 @@ const CaptainSignup = () => {
                     className='bg-gray-900 border border-white/10 rounded-2xl px-4 py-3 w-full text-white focus:outline-none focus:border-yellow-400 text-sm'
                   >
                     <option value='' disabled>Select Type</option>
-                    <option value='car'>Car (RideX Go)</option>
+                    <option value='car'>Car (RideNow Go)</option>
                     <option value='motorcycle'>Moto</option>
-                    <option value='auto'>RideX Auto</option>
+                    <option value='auto'>RideNow Auto</option>
                   </select>
                 </div>
               </div>

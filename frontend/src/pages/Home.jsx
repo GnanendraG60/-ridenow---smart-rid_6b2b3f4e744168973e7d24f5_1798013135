@@ -282,7 +282,7 @@ const Home = () => {
             {/* Modern Floating Top Navigation Bar */}
             <div className='fixed top-3 left-3 right-3 z-50 flex items-center justify-between px-4 py-2.5 bg-white/85 backdrop-blur-xl rounded-2xl shadow-[0_8px_30px_rgb(0,0,0,0.08)] border border-white/60 transition-all'>
                 <div className='flex items-center gap-3'>
-                    <span className='text-lg font-black tracking-tight text-gray-900'>Ride<span className='text-blue-500'>X</span></span>
+                    <span className='text-lg font-black tracking-tight text-gray-900'>Ride<span className='text-blue-500'>Now</span></span>
                     <span className='h-4 w-px bg-gray-200'></span>
                     <span className='text-xs font-bold text-gray-700 hidden sm:inline-block'>Ride Easy</span>
                 </div>
@@ -292,6 +292,12 @@ const Home = () => {
                         <p className='text-[10px] uppercase tracking-wider text-gray-400 font-semibold'>Logged in as</p>
                         <p className='text-xs font-bold capitalize text-gray-800'>{user?.fullname?.firstname || 'Rider'}</p>
                     </div>
+                    <Link
+                        to='/bus'
+                        className='h-9 px-3 bg-black text-white flex items-center gap-1 rounded-xl text-xs font-bold shadow-sm'
+                    >
+                        <i className="ri-bus-2-line text-sm"></i> Bus Tickets
+                    </Link>
                     <Link
                         to='/profile'
                         className='h-9 w-9 bg-gray-100/80 hover:bg-black hover:text-white flex items-center justify-center rounded-xl transition-all duration-200 text-gray-700 shadow-sm'

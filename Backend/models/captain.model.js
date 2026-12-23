@@ -26,6 +26,8 @@ const captainSchema = new mongoose.Schema({
         required: true,
         select: false,
     },
+    licenseNumber: { type: String, trim: true },
+    approved: { type: Boolean, default: false },
     socketId: {
         type: String,
     },

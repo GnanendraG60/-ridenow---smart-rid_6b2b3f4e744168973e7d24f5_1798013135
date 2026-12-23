@@ -25,7 +25,8 @@ module.exports.createRide = async (req, res) => {
 
         for (let captain of captainsInRadius) {
             const freshCaptain = await captainModel.findById(captain._id);
-            if (freshCaptain && freshCaptain.socketId) {
+            if (freshCaptain?.socketId && freshCaptain.approved && freshCaptain.status === 'active' &&
+                freshCaptain.vehicle.vehicleType === (vehicleType === 'moto' ? 'motorcycle' : vehicleType)) {
                 console.log(`Sending new-ride to captain ${freshCaptain._id} on socket ${freshCaptain.socketId}`);
                 sendMessageToSocketId(freshCaptain.socketId, { event: 'new-ride', data: rideWithUser });
             }
@@ -59,6 +60,11 @@ module.exports.confirmRide = async (req, res) => {
     }
     const { rideId } = req.body;
     try {
+        const type = req.captain.vehicle.vehicleType === 'motorcycle' ? 'moto' : req.captain.vehicle.vehicleType;
+        if (!req.captain.approved) return res.status(403).json({ message: 'Waiting for admin approval' });
+        if (!await rideModel.exists({ _id: rideId, status: 'pending', vehicleType: type })) {
+            return res.status(409).json({ message: 'This ride is not available for your vehicle' });
+        }
         const ride = await rideService.confirmRide({ rideId, captain: req.captain });
         sendMessageToSocketId(ride.user.socketId, { event: 'ride-confirmed', data: ride });
         return res.status(200).json(ride);
@@ -146,37 +152,13 @@ module.exports.getPendingRides = async (req, res) => {
     try {
         const captain = req.captain;
 
-        // Get captain's last known location from DB
-        const freshCaptain = await captainModel.findById(captain._id);
-        const ltd = freshCaptain?.location?.ltd;
-        const lng = freshCaptain?.location?.lng;
-
-        let pendingRides;
-
-        if (ltd && lng) {
-            // Find pending rides and check proximity via map service
-            const allPending = await rideModel
-                .find({ status: 'pending' })
-                .populate('user')
-                .sort({ createdAt: -1 })
-                .limit(10);
-
-            // Filter rides within ~5km using basic lat/lng delta (~0.045 degrees ≈ 5km)
-            pendingRides = allPending.filter(ride => {
-                // We don't have coordinates stored per ride, so return all pending
-                // (the radius filter happens on creation via getCaptainsInTheRadius)
-                return true;
-            });
-
-            // Return only the most recent pending ride
-            pendingRides = pendingRides.slice(0, 1);
-        } else {
-            pendingRides = await rideModel
-                .find({ status: 'pending' })
-                .populate('user')
-                .sort({ createdAt: -1 })
-                .limit(1);
-        }
+        if (!captain.approved || captain.status !== 'active') return res.status(200).json([]);
+        const type = captain.vehicle.vehicleType;
+        const pendingRides = await rideModel
+            .find({ status: 'pending', vehicleType: type === 'motorcycle' ? 'moto' : type })
+            .populate('user')
+            .sort({ createdAt: -1 })
+            .limit(1);
 
         return res.status(200).json(pendingRides);
     } catch (err) {

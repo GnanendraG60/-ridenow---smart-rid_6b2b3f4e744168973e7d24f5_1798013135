@@ -32,4 +32,9 @@ router.post('/reset-password', [
     body('newPassword').isLength({ min: 6 }).withMessage('Password must be at least 6 characters long')
 ], userController.resetPassword);
 
+const account = require('../controllers/account.controller');
+router.patch('/profile', authMiddleware.authUser, account.updateUser);
+router.get('/history', authMiddleware.authUser, account.userHistory);
+router.get('/logout', authMiddleware.authUser, userController.logoutUser);
+
 module.exports = router;

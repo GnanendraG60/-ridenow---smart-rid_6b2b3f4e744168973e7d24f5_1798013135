@@ -27,12 +27,16 @@ app.use(express.urlencoded({ extended: true }));
 app.use(cookieParser());
 
 app.get('/', (req, res) => {
-    res.status(200).send('Uber Clone API is active and running');
+    res.status(200).send('RideNow API is active and running');
 });
 
 app.use('/users', userRoutes);
 app.use('/captains', captainRoutes);
 app.use('/maps', mapsRoutes);
 app.use('/rides', rideRoutes);
+app.use('/admin', require('./routes/admin.routes'));
+app.use('/buses', require('./routes/bus.routes'));
+
+app.use('/extras', require('./routes/extras.routes'));
 
 module.exports = app;

@@ -11,6 +11,7 @@ const rideSchema = new mongoose.Schema({
         type: mongoose.Schema.Types.ObjectId,
         ref: 'captain',
     },
+    vehicleType: { type: String, enum: ['car', 'moto', 'auto'] },
     pickup: {
         type: String,
         required: true,
