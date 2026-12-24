@@ -74,7 +74,6 @@ const RidePopUp = (props) => {
 
             <button
                 onClick={() => {
-                    props.setConfirmRidePopupPanel(true)
                     props.confirmRide()
                 }}
                 className='bg-green-500 hover:bg-green-600 w-full text-white font-bold p-4 rounded-2xl flex items-center justify-center gap-2 transition-colors mb-2'

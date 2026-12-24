@@ -63,7 +63,7 @@ const CaptainHome = () => {
                 if (response.data && response.data.length > 0) {
                     const latestRide = response.data[0]
                     setRide(prev => {
-                        if (!prev || prev._id !== latestRide._id) {
+                        if (!prev?.locked && prev?._id !== latestRide._id) {
                             setRidePopupPanel(true)
                             return latestRide
                         }
@@ -79,7 +79,7 @@ const CaptainHome = () => {
         fetchPendingRides()
 
         const handleNewRide = (data) => {
-            setRide(data)
+            setRide(prev => prev?.locked ? prev : data)
             setRidePopupPanel(true)
         }
 
@@ -118,9 +118,9 @@ const CaptainHome = () => {
             })
 
             setRidePopupPanel(false)
-            setConfirmRidePopupPanel(true)
+            setConfirmRidePopupPanel(true); setRide(prev => ({ ...prev, locked: true }))
         } catch (err) {
-            console.error('Error confirming ride:', err)
+            alert(err.response?.data?.message || 'Could not accept the ride')
         }
     }
 
