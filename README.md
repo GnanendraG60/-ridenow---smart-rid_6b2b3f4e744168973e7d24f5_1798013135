@@ -1,202 +1,236 @@
-# 🚗 RideNow — Full Stack Ride-Hailing App
+# 🚗 RideNow – Smart Ride-Hailing Platform
 
-A fully functional **MERN stack** Uber clone with real-time ride booking, live GPS tracking, Socket.IO-powered notifications, a complete payment confirmation flow, and a forgot-password OTP system.
-
----
+A full-stack MERN-based ride-hailing application that connects riders with captains (drivers) for convenient and reliable transportation. RideNow includes real-time ride booking, GPS tracking, live notifications, fare estimation, payment confirmation, and account management.
 
 ## ✨ Features
 
-### 👤 User (Rider)
-| Feature | Description |
-|---|---|
-| 🔐 Register / Login | JWT-authenticated sign up and sign in |
-| 🗺️ Live Map | Google Maps embed showing current GPS location |
-| 📍 Location Search | Google Maps autocomplete for pickup & destination |
-| 🚗 Ride Booking | Select vehicle type, view fare estimate, confirm ride |
-| ⏳ Ride Tracking | Real-time captain location and ride status updates |
-| 💰 Cash Payment Flow | In-app payment confirmation with socket-based captain sync |
-| 🔑 Forgot Password | Email OTP sent via Nodemailer / SMTP for password reset |
-| 👤 Profile Page | View and update name, email, profile |
+### 👤 Rider
 
-### 🧑‍✈️ Captain (Driver)
 | Feature | Description |
 |---|---|
-| 🔐 Register / Login | Separate auth flow; status auto-set to **active** on login |
-| 🗺️ Live Map | Real-time GPS tracking on captain dashboard |
-| 🔔 Ride Requests | Incoming ride popup with pickup, destination, distance & fare |
-| ✅ Accept / Ignore | Captain can accept or ignore ride requests |
-| 🚀 Start Ride | OTP-verified ride start |
-| 💰 Payment Alert | Green toast banner + browser notification when rider pays |
-| 🏁 Finish Ride | Confirm payment and end ride — stats update instantly |
-| 📊 Dashboard Stats | Today's Rides, Today's Earnings, Total Rides, Total Earnings |
-| 🔑 Forgot Password | Same OTP email reset flow as users |
+| Authentication | JWT-based registration and login |
+| Live Map | Displays current GPS location |
+| Location Search | Google Maps autocomplete for pickup and destination |
+| Ride Booking | Select vehicle type and book rides |
+| Fare Estimation | Dynamic fare calculation |
+| Ride Tracking | Real-time captain location and ride status |
+| Payment | Cash payment confirmation |
+| Password Recovery | Email OTP-based password reset |
+| Profile Management | View and update profile details |
+
+### 🚘 Captain (Driver)
+
+| Feature | Description |
+|---|---|
+| Authentication | Separate captain registration and login |
+| Live GPS | Real-time location tracking |
+| Ride Requests | Receive ride requests instantly |
+| Accept / Ignore | Manage incoming ride requests |
+| Start Ride | OTP-verified ride initiation |
+| Payment Notifications | Receive payment alerts |
+| Finish Ride | Confirm payment and complete rides |
+| Dashboard | View ride statistics and earnings |
+| Password Recovery | Email OTP-based password reset |
 
 ### ⚙️ Core System
-| Feature | Description |
-|---|---|
-| 🔌 Socket.IO | Real-time events: ride requests, OTP start, payment, ride end |
-| 📡 GPS Tracking | Captain location broadcast every 10 seconds via socket |
-| 🌍 Google Maps API | Distance/time calculation, autocomplete, fare estimation |
-| 🏦 Dynamic Fares | Fare = base + (km × rate) + (min × rate) per vehicle type |
-| 📧 Nodemailer SMTP | OTP emails via Gmail for password resets |
-| 🛡️ Auth Guards | Protected routes for both user and captain with role-based tokens |
 
----
+- **Socket.IO:** Real-time ride requests, notifications, and ride updates.
+- **GPS Tracking:** Live captain location broadcasting.
+- **Google Maps API:** Location search, distance calculation, and route information.
+- **Dynamic Fare Calculation:** Fare estimation based on distance, duration, and vehicle type.
+- **Nodemailer:** Email-based OTP delivery.
+- **JWT Authentication:** Secure authentication and role-based access.
+- **Additional APIs:** Invoices, chat, SOS, availability, administration, and promotional features.
 
-## 🔄 Ride & Payment Flow
+## 🔄 Ride Booking Flow
 
-```
-User books ride
-    → Captain receives real-time ride request popup
-    → Captain accepts → OTP sent to rider
-    → Captain enters OTP → Ride starts
-    → [Destination reached] → Rider taps "Pay ₹X"
-    → Rider confirms cash → socket emits payment-made
-    → Captain gets green toast alert + browser notification
-    → FinishRide panel opens automatically
-    → Captain taps "Confirm & Finish Ride"
-    → ride-ended event sent → both redirect to home
-    → Captain stats (Today's Rides & Earnings) update
-```
+1. Rider selects pickup and destination.
+2. Rider chooses a vehicle and confirms the booking.
+3. Nearby captains receive real-time ride requests.
+4. Captain accepts the ride.
+5. Rider receives a ride-start OTP.
+6. Captain verifies the OTP and starts the ride.
+7. Rider completes the payment.
+8. Captain receives payment confirmation.
+9. Captain finishes the ride.
+10. Ride statistics are updated.
 
----
-
-## 🛠️ Tech Stack
+## 🛠️ Technology Stack
 
 ### Frontend
-- **React 18** + **Vite**
-- **Tailwind CSS** — utility-first styling
-- **GSAP** — smooth panel slide animations
-- **Socket.IO Client** — real-time events
-- **Axios** — HTTP requests
-- **React Router v6** — client-side routing
-- **Remix Icons** — icon set
+- React 18
+- Vite
+- Tailwind CSS
+- GSAP
+- Socket.IO Client
+- Axios
+- React Router
+- Remix Icons
 
 ### Backend
-- **Node.js** + **Express.js**
-- **MongoDB Atlas** + **Mongoose**
-- **Socket.IO** — bidirectional real-time communication
-- **JWT** — stateless authentication
-- **bcrypt** — password hashing
-- **Nodemailer** — SMTP email (OTP delivery)
-- **Google Maps API** — geocoding, distance matrix, autocomplete
+- Node.js
+- Express.js
+- MongoDB Atlas
+- Mongoose
+- Socket.IO
+- JWT
+- bcrypt
+- Nodemailer
+- Google Maps API
 
----
+## 📁 Project Structure
+
+```text
+RideNow/
+├── Backend/
+│   ├── controllers/
+│   ├── models/
+│   ├── routes/
+│   ├── services/
+│   ├── middlewares/
+│   ├── socket.js
+│   └── server.js
+│
+├── frontend/
+│   ├── src/
+│   │   ├── pages/
+│   │   ├── components/
+│   │   ├── context/
+│   │   └── App.jsx
+│   └── package.json
+│
+├── README.md
+└── .gitignore
+```
 
 ## 🚀 Getting Started
 
-### 1. Clone the repository
+### Prerequisites
+
+- Node.js and npm
+- MongoDB Atlas account or local MongoDB
+- Google Maps API key
+- Gmail SMTP credentials (for OTP functionality)
+
+### 1. Clone the Repository
+
 ```bash
-git clone <repository_url>
-cd Uber_Clone
+git clone https://github.com/GnanendraG60/-ridenow---smart-rid_6b2b3f4e744168973e7d24f5_1798013135.git
+cd RideNow
 ```
 
 ### 2. Backend Setup
+
 ```bash
 cd Backend
 npm install
 ```
 
-Create `Backend/.env`:
+Create a `.env` file inside the Backend directory:
+
 ```env
 PORT=3000
-MONGODB_URI=<your_mongodb_connection_string>
-JWT_SECRET=<your_jwt_secret>
-GOOGLE_MAPS_API=<your_google_maps_api_key>
+MONGODB_URI=your_mongodb_connection_string
+JWT_SECRET=your_jwt_secret
+GOOGLE_MAPS_API=your_google_maps_api_key
 
-# SMTP (Gmail recommended)
 SMTP_HOST=smtp.gmail.com
 SMTP_PORT=587
-SMTP_USER=your@gmail.com
-SMTP_PASS=your_app_password
-SMTP_FROM="RideNow Support" <your@gmail.com>
+SMTP_USER=your_email@gmail.com
+SMTP_PASS=your_gmail_app_password
+SMTP_FROM="RideNow Support <your_email@gmail.com>"
 ```
 
-Start backend:
+Start the backend:
+
 ```bash
 npm start
-# or for dev with auto-reload:
-npm run dev
 ```
 
 ### 3. Frontend Setup
+
+Open another terminal:
+
 ```bash
 cd frontend
 npm install
 ```
 
-Create `frontend/.env`:
+Create a `.env` file inside the frontend directory:
+
 ```env
 VITE_BASE_URL=http://localhost:3000
 ```
 
-Start frontend:
+Start the frontend:
+
 ```bash
 npm run dev
 ```
 
-### 4. Access the app
-Open [http://localhost:5173](http://localhost:5173) in your browser.
+### 4. Access the Application
 
----
+Open your browser and visit:
 
-## 📁 Project Structure
-
-```
-Uber_Clone/
-├── Backend/
-│   ├── controllers/        # route handlers (user, captain, ride, map)
-│   ├── models/             # Mongoose schemas (user, captain, ride)
-│   ├── routes/             # Express routers
-│   ├── services/           # Business logic (ride, maps, email)
-│   ├── middlewares/        # Auth middleware
-│   ├── socket.js           # Socket.IO setup & event handlers
-│   ├── server.js           # App entry point
-│   └── .env                # Environment variables (not committed)
-│
-├── frontend/
-│   ├── src/
-│   │   ├── pages/          # Route-level components (Home, Riding, CaptainRiding, etc.)
-│   │   ├── components/     # Reusable UI components (panels, map, popups)
-│   │   ├── context/        # React contexts (User, Captain, Socket)
-│   │   └── App.jsx         # Routes definition
-│   └── .env                # VITE_BASE_URL (not committed)
-│
-└── README.md
+```text
+http://localhost:5173
 ```
 
+## 🔐 Environment Variables
+
+| Variable | Purpose |
+|---|---|
+| PORT | Backend server port |
+| MONGODB_URI | MongoDB connection string |
+| JWT_SECRET | JWT signing secret |
+| GOOGLE_MAPS_API | Google Maps API key |
+| SMTP_HOST | SMTP server hostname |
+| SMTP_PORT | SMTP server port |
+| SMTP_USER | Email account |
+| SMTP_PASS | Gmail application password |
+| SMTP_FROM | Sender display name and email |
+| VITE_BASE_URL | Backend API URL |
+
+**Important:** Never commit `.env` files, API keys, passwords, or other sensitive credentials to GitHub.
+
+## 🌟 Additional Modules
+
+RideNow also includes additional functionality through APIs under `/extras`:
+
+- User information (`me`)
+- Invoice generation
+- Ride-based chat
+- SOS functionality
+- Captain availability
+- Admin management
+- Promotional features
+
+The interface provides access to these features through the **More** section.
+
+## 🎯 Project Objectives
+
+- Simplify local transportation booking.
+- Provide real-time communication between riders and captains.
+- Implement GPS-based ride tracking.
+- Demonstrate full-stack MERN development.
+- Explore real-time application architecture using Socket.IO.
+- Build a scalable foundation for a smart ride-hailing platform.
+
+## 🤝 Contributing
+
+Contributions are welcome!
+
+1. Fork the repository.
+2. Create a feature branch.
+3. Make your changes.
+4. Commit your changes.
+5. Push your branch.
+6. Open a Pull Request.
+
+## 📄 License
+
+This project is available for educational and development purposes. Add an appropriate open-source license before distributing it under specific reuse permissions.
+
 ---
 
-## 🔐 Environment Variables Reference
-
-| Variable | Location | Description |
-|---|---|---|
-| `PORT` | Backend | Server port (default 3000) |
-| `MONGODB_URI` | Backend | MongoDB Atlas connection string |
-| `JWT_SECRET` | Backend | Secret for signing JWT tokens |
-| `GOOGLE_MAPS_API` | Backend | Google Maps API key |
-| `SMTP_HOST` | Backend | SMTP server host |
-| `SMTP_PORT` | Backend | SMTP server port |
-| `SMTP_USER` | Backend | Sender email address |
-| `SMTP_PASS` | Backend | App password (not your Gmail password) |
-| `SMTP_FROM` | Backend | Display name + email for sent emails |
-| `VITE_BASE_URL` | Frontend | Backend API base URL |
-
----
-
-## 📦 Deployment
-
-See [vercel_deployment_guide.md](./vercel_deployment_guide.md) for step-by-step Vercel + MongoDB Atlas deployment instructions.
-
----
-
-## 🎯 Ideal For
-
-- 🚖 Building a ride-hailing MVP for local markets
-- 🧑‍💻 Learning full-stack development with real-time features
-- 📚 MERN + Socket.IO portfolio project
-- 🌍 Entrepreneurs wanting a production-ready base to customize
-
-## RideNow additions
-New API under `/extras`: `me`, `invoice/:type/:id`, `chat/:rideId`, `sos`, `availability`, `admin`, `promos`. UI: the **More** button.
-Setup: copy your `.env` files back, run `npm install` in `Backend` and `frontend`, then `node makeRole.js <email> admin`. Drivers need admin approval.
+**RideNow – Smart Rides. Real-Time Connections.**
